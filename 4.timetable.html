@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bugema University - Weekly Timetable</title>
+    <style>
+        :root {
+            --bg-main: linear-gradient(180deg, #f7fbff 0%, #dcecff 100%);
+            --bg-soft: rgba(255, 255, 255, 0.84);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-main: #0d3f7a;
+            --text-soft: #27588f;
+            --primary: #0f4c97;
+            --primary-strong: #08366e;
+            --line: rgba(15, 76, 151, 0.18);
+            --shadow: 0 20px 45px rgba(9, 45, 92, 0.12);
+        }
+
+        body.dark-mode {
+            --bg-main: linear-gradient(180deg, #071628 0%, #0d2746 100%);
+            --bg-soft: rgba(14, 38, 70, 0.9);
+            --bg-card: rgba(18, 48, 88, 0.96);
+            --text-main: #f5f9ff;
+            --text-soft: #d3e4ff;
+            --primary: #8ec1ff;
+            --primary-strong: #f5f9ff;
+            --line: rgba(142, 193, 255, 0.22);
+            --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            border: 1px solid var(--line);
+            background: var(--primary);
+            color: white;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .top-nav {
+            width: 100%;
+            margin: 0 0 24px;
+            padding: 14px 18px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: var(--bg-soft);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            box-shadow: none;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            border: 1px solid var(--line);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .top-nav a.active,
+        .top-nav a.mini-link {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            width: min(1200px, calc(100% - 32px));
+            margin: 24px auto 40px;
+            padding: 32px;
+            background: var(--bg-soft);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            width: 110px;
+            height: 110px;
+            display: block;
+            margin: 0 auto 16px;
+            object-fit: contain;
+            padding: 8px;
+            background: white;
+            border-radius: 50%;
+            border: 4px solid rgba(15, 76, 151, 0.12);
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--primary-strong);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px 14px;
+            border: 1px solid var(--line);
+            text-align: center;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+        }
+
+        td {
+            color: var(--text-soft);
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: var(--text-main);
+            background: rgba(15, 76, 151, 0.07);
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                width: calc(100% - 20px);
+                margin: 16px auto 30px;
+                padding: 24px 20px;
+            }
+
+            .top-nav {
+                justify-content: center;
+            }
+
+            th, td {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+
+            h1 {
+                font-size: clamp(1.6rem, 5vw, 2.2rem);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                width: calc(100% - 16px);
+                margin: 12px auto 24px;
+                padding: 20px 16px;
+            }
+
+            .top-nav {
+                padding: 12px 16px;
+                gap: 8px;
+            }
+
+            .top-nav a {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            h1 {
+                font-size: clamp(1.4rem, 6vw, 2rem);
+                margin: 0 0 20px;
+            }
+
+            .table-wrap {
+                border-radius: 16px;
+            }
+
+            table {
+                border-radius: 16px;
+            }
+
+            th, td {
+                padding: 10px 6px;
+                font-size: 0.8rem;
+            }
+
+            th {
+                font-size: 0.85rem;
+            }
+
+            .theme-toggle {
+                top: 12px;
+                right: 12px;
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: calc(100% - 12px);
+                margin: 10px auto 20px;
+                padding: 16px 12px;
+            }
+
+            .top-nav {
+                padding: 10px 12px;
+                gap: 6px;
+            }
+
+            .top-nav a {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            h1 {
+                font-size: clamp(1.2rem, 7vw, 1.8rem);
+                margin: 0 0 16px;
+            }
+
+            .table-wrap {
+                border-radius: 12px;
+                font-size: 0.75rem;
+            }
+
+            table {
+                border-radius: 12px;
+                min-width: 500px;
+            }
+
+            th, td {
+                padding: 8px 4px;
+                font-size: 0.7rem;
+            }
+
+            th {
+                font-size: 0.75rem;
+            }
+
+            .theme-toggle {
+                top: 8px;
+                right: 8px;
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+
+    <main class="container">
+        <nav class="top-nav">
+            <a href="1.index.html">Simple Webpage</a>
+            <a href="2.profile.html">Profile</a>
+            <a href="3.favorites.html">List Page</a>
+            <a href="4.timetable.html" class="active">Timetable</a>
+            <a href="5.links.html">Links Page</a>
+            <a href="6registration.html">Registration</a>
+            <a href="site-home.html" class="mini-link">Department Website</a>
+        </nav>
+
+        <img src="image.png" alt="Bugema University logo" class="logo">
+        <h1>Weekly Department Timetable</h1>
+
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                </tr>
+                <tr>
+                    <td>8:00 - 9:00</td>
+                    <td>Data Structures</td>
+                    <td>Algorithms</td>
+                    <td>Database Systems</td>
+                    <td>Web Development</td>
+                    <td>Computer Networks</td>
+                </tr>
+                <tr>
+                    <td>9:00 - 10:00</td>
+                    <td>Data Structures Lab</td>
+                    <td>Algorithms Lab</td>
+                    <td>Database Lab</td>
+                    <td>Web Dev Lab</td>
+                    <td>Networks Lab</td>
+                </tr>
+                <tr>
+                    <td>10:00 - 11:00</td>
+                    <td>Operating Systems</td>
+                    <td>Software Engineering</td>
+                    <td>Artificial Intelligence</td>
+                    <td>Cybersecurity</td>
+                    <td>Machine Learning</td>
+                </tr>
+                <tr>
+                    <td>11:00 - 12:00</td>
+                    <td>OS Lab</td>
+                    <td>SE Project</td>
+                    <td>AI Lab</td>
+                    <td>Security Lab</td>
+                    <td>ML Lab</td>
+                </tr>
+                <tr>
+                    <td>2:00 - 3:00</td>
+                    <td>Computer Graphics</td>
+                    <td>Mobile Development</td>
+                    <td>Cloud Computing</td>
+                    <td>Blockchain</td>
+                    <td>Research Seminar</td>
+                </tr>
+                <tr>
+                    <td>3:00 - 4:00</td>
+                    <td>Graphics Lab</td>
+                    <td>Mobile Dev Lab</td>
+                    <td>Cloud Lab</td>
+                    <td>Blockchain Lab</td>
+                    <td>Club Activities</td>
+                </tr>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        function applyTheme(theme) {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle');
+            const darkMode = theme === 'dark';
+
+            body.classList.toggle('dark-mode', darkMode);
+            button.textContent = darkMode ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function toggleTheme() {
+            const darkMode = !document.body.classList.contains('dark-mode');
+            const theme = darkMode ? 'dark' : 'light';
+            localStorage.setItem('bugema-theme', theme);
+            applyTheme(theme);
+        }
+
+        applyTheme(localStorage.getItem('bugema-theme') || 'light');
+    </script>
+</body>
+</html>

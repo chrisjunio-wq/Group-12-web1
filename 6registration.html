@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bugema University - Student Registration Form</title>
+    <style>
+        :root {
+            --bg-main: #08152d;
+            --screen-blue: #5f78cc;
+            --screen-blue-2: #4c67bf;
+            --screen-blue-3: #7aa6e8;
+            --card: #ffffff;
+            --text-main: #244f99;
+            --text-soft: #6c7a92;
+            --field: #f6f7fb;
+            --line: #d8deea;
+            --shadow: 0 28px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        body.dark-mode {
+            --bg-main: #040d1b;
+            --screen-blue: #3d4f8b;
+            --screen-blue-2: #2f437d;
+            --screen-blue-3: #5573b1;
+            --card: #101b31;
+            --text-main: #dbe8ff;
+            --text-soft: #a9b7d1;
+            --field: #15233f;
+            --line: #223355;
+            --shadow: 0 28px 60px rgba(0, 0, 0, 0.48);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg-main);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .page-shell {
+            width: min(1180px, 100%);
+        }
+
+        .top-nav {
+            grid-column: 1 / -1;
+            margin: 0;
+            padding: 14px 18px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            box-shadow: none;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .top-nav a.active,
+        .top-nav a.mini-link {
+            background: #ffffff;
+            color: #17315d;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            border: none;
+            background: #ffffff;
+            color: #17315d;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        .auth-stage {
+            display: grid;
+            grid-template-columns: 0.88fr 1.12fr 0.88fr;
+            gap: 28px;
+            align-items: start;
+            margin-top: 0;
+        }
+
+        .side-panel,
+        .form-phone {
+            border-radius: 34px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .side-panel {
+            min-height: 680px;
+            padding: 28px;
+            color: white;
+            background:
+                radial-gradient(circle at 16% 12%, rgba(5, 15, 48, 0.9) 0 11%, transparent 12%),
+                radial-gradient(circle at 76% 14%, rgba(255, 255, 255, 0.58) 0 11%, transparent 12%),
+                radial-gradient(circle at 65% 22%, rgba(122, 166, 232, 0.95) 0 10%, transparent 11%),
+                radial-gradient(circle at 20% 84%, rgba(8, 22, 62, 0.95) 0 11%, transparent 12%),
+                radial-gradient(circle at 12% 64%, rgba(185, 214, 255, 0.9) 0 4%, transparent 5%),
+                linear-gradient(180deg, var(--screen-blue) 0%, var(--screen-blue-2) 100%);
+        }
+
+        .wave {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 45%, rgba(255, 255, 255, 0.1) 0 16%, transparent 17%),
+                radial-gradient(circle at 44% 4%, rgba(255, 255, 255, 0.14) 0 18%, transparent 19%),
+                radial-gradient(circle at 92% 62%, rgba(255, 255, 255, 0.07) 0 28%, transparent 29%);
+        }
+
+        .side-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 624px;
+        }
+
+        .back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            padding: 10px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: white;
+            background: rgba(7, 18, 43, 0.6);
+        }
+
+        .welcome-block {
+            margin-top: 46px;
+        }
+
+        .welcome-block h1 {
+            margin: 0 0 14px;
+            font-size: clamp(2.2rem, 5vw, 3.1rem);
+            line-height: 1.05;
+        }
+
+        .welcome-block p {
+            margin: 0;
+            max-width: 250px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            margin-top: 36px;
+        }
+
+        .switch-row a {
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            padding: 12px 14px;
+            border-radius: 18px;
+        }
+
+        .switch-row .active-tab {
+            background: white;
+            color: #274e96;
+        }
+
+        .form-phone {
+            min-height: 680px;
+            background:
+                radial-gradient(circle at 16% 12%, rgba(5, 15, 48, 0.9) 0 11%, transparent 12%),
+                radial-gradient(circle at 76% 14%, rgba(255, 255, 255, 0.58) 0 11%, transparent 12%),
+                radial-gradient(circle at 65% 22%, rgba(122, 166, 232, 0.95) 0 10%, transparent 11%),
+                linear-gradient(180deg, var(--screen-blue) 0%, var(--screen-blue-2) 100%);
+            padding-top: 102px;
+        }
+
+        .form-shell {
+            background: var(--card);
+            min-height: 578px;
+            border-radius: 38px 38px 0 0;
+            padding: 28px 26px 30px;
+        }
+
+        .form-logo {
+            width: 86px;
+            height: 86px;
+            object-fit: contain;
+            display: block;
+            margin: -60px auto 14px;
+            background: white;
+            border-radius: 50%;
+            padding: 8px;
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.16);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .form-header h2 {
+            margin: 0 0 8px;
+            font-size: 2.1rem;
+            color: var(--text-main);
+        }
+
+        .form-header p {
+            margin: 0;
+            color: var(--text-soft);
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.84rem;
+            color: var(--text-soft);
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            border: 1px solid var(--line);
+            background: var(--field);
+            color: var(--text-main);
+            border-radius: 16px;
+            padding: 14px 16px;
+            outline: none;
+            font: inherit;
+        }
+
+        .field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .inline-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .inline-options label,
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-soft);
+        }
+
+        .inline-options input,
+        .check-row input {
+            width: auto;
+            accent-color: #426fcb;
+        }
+
+        .submit-btn {
+            border: none;
+            border-radius: 16px;
+            padding: 16px 18px;
+            background: linear-gradient(135deg, #426fcb 0%, #2959c8 100%);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-soft);
+            font-size: 0.88rem;
+            margin: 16px 0 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--line);
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .socials span {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--field);
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        @media (max-width: 1040px) {
+            .auth-stage {
+                grid-template-columns: 1fr;
+            }
+
+            .side-panel {
+                min-height: 380px;
+            }
+
+            .side-content {
+                min-height: 320px;
+            }
+
+            .page-shell {
+                width: calc(100% - 20px);
+                margin: 16px auto;
+            }
+
+            .top-nav {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 16px;
+            }
+
+            .page-shell {
+                width: 100%;
+                margin: 0;
+            }
+
+            .top-nav {
+                padding: 12px 16px;
+                gap: 8px;
+            }
+
+            .top-nav a {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+
+            .side-panel {
+                min-height: 300px;
+                border-radius: 24px 24px 0 0;
+                padding-top: 80px;
+            }
+
+            .side-content {
+                padding: 20px;
+                min-height: 280px;
+            }
+
+            .back-pill {
+                font-size: 0.85rem;
+                padding: 8px 14px;
+            }
+
+            .welcome-block h1 {
+                font-size: clamp(1.6rem, 6vw, 2.2rem);
+            }
+
+            .welcome-block p {
+                font-size: 0.95rem;
+            }
+
+            .switch-row {
+                gap: 12px;
+            }
+
+            .switch-row a {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            .form-phone {
+                padding-top: 80px;
+            }
+
+            .form-shell {
+                min-height: 520px;
+                border-radius: 28px 28px 0 0;
+                padding: 20px 18px;
+            }
+
+            .form-logo {
+                width: 70px;
+                height: 70px;
+                margin: -50px auto 12px;
+            }
+
+            .form-header h2 {
+                font-size: 1.6rem;
+            }
+
+            .form-header p {
+                font-size: 0.9rem;
+            }
+
+            .field label {
+                font-size: 0.8rem;
+            }
+
+            .field input,
+            .field select,
+            .field textarea {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+
+            .inline-options label,
+            .check-row {
+                font-size: 0.85rem;
+            }
+
+            .submit-btn {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+
+            .divider {
+                font-size: 0.8rem;
+            }
+
+            .socials span {
+                width: 34px;
+                height: 34px;
+                font-size: 0.85rem;
+            }
+
+            .theme-toggle {
+                top: 12px;
+                right: 12px;
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .top-nav {
+                padding: 10px 12px;
+                gap: 6px;
+            }
+
+            .top-nav a {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+
+            .side-panel {
+                min-height: 260px;
+                border-radius: 20px 20px 0 0;
+                padding-top: 70px;
+            }
+
+            .side-content {
+                padding: 16px;
+                min-height: 240px;
+            }
+
+            .back-pill {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+
+            .welcome-block h1 {
+                font-size: clamp(1.4rem, 7vw, 2rem);
+            }
+
+            .welcome-block p {
+                font-size: 0.85rem;
+            }
+
+            .switch-row {
+                gap: 10px;
+            }
+
+            .switch-row a {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+
+            .form-phone {
+                padding-top: 70px;
+            }
+
+            .form-shell {
+                min-height: 480px;
+                border-radius: 24px 24px 0 0;
+                padding: 16px 14px;
+            }
+
+            .form-logo {
+                width: 60px;
+                height: 60px;
+                margin: -45px auto 10px;
+            }
+
+            .form-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .form-header p {
+                font-size: 0.85rem;
+            }
+
+            .field label {
+                font-size: 0.75rem;
+            }
+
+            .field input,
+            .field select,
+            .field textarea {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+
+            .inline-options label,
+            .check-row {
+                font-size: 0.8rem;
+            }
+
+            .submit-btn {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+
+            .divider {
+                font-size: 0.75rem;
+            }
+
+            .socials span {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+
+            .theme-toggle {
+                top: 8px;
+                right: 8px;
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+
+    <div class="page-shell">
+        <main class="auth-stage">
+            <nav class="top-nav">
+                <a href="1.index.html">Simple Webpage</a>
+                <a href="2.profile.html">Profile</a>
+                <a href="3.favorites.html">List Page</a>
+                <a href="4.timetable.html">Timetable</a>
+                <a href="5.links.html">Links Page</a>
+                <a href="6registration.html" class="active">Registration</a>
+                <a href="site-home.html" class="mini-link">Department Website</a>
+            </nav>
+
+            <section class="side-panel">
+                <div class="wave"></div>
+                <div class="side-content">
+                    <a href="1.index.html" class="back-pill">&#8249; Back</a>
+                    <div class="welcome-block">
+                        <h1>Welcome Back!</h1>
+                        <p>Enter your personal details to continue your Bugema University registration process.</p>
+                    </div>
+                    <div class="switch-row">
+                        <a href="site-login.html">Portal Login</a>
+                        <a href="6registration.html" class="active-tab">Registration</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-phone">
+                <div class="form-shell">
+                    <img src="image.png" alt="Bugema University logo" class="form-logo">
+                    <div class="form-header">
+                        <h2>Student Registration</h2>
+                        <p>Fill in your Bugema University student registration information below.</p>
+                    </div>
+
+                    <form class="form-grid">
+                        <div class="field">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="student-number">Student Number</label>
+                            <input type="text" id="student-number" placeholder="24/BIT/BU/R/0025" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="name@bugemauniv.ac.ug" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="program">Program</label>
+                            <select id="program" required>
+                                <option value="">Select program</option>
+                                <option>Bachelor of Information Technology</option>
+                                <option>Bachelor of Science in Computer Science</option>
+                                <option>Diploma in Information Technology</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="year">Year of Study</label>
+                            <select id="year" required>
+                                <option value="">Select year</option>
+                                <option>Year 1</option>
+                                <option>Year 2</option>
+                                <option>Year 3</option>
+                                <option>Year 4</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="semester">Semester</label>
+                            <select id="semester" required>
+                                <option value="">Select semester</option>
+                                <option>Semester I</option>
+                                <option>Semester II</option>
+                                <option>Recess Term</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Gender</label>
+                            <div class="inline-options">
+                                <label><input type="radio" name="gender" required> Male</label>
+                                <label><input type="radio" name="gender"> Female</label>
+                                <label><input type="radio" name="gender"> Other</label>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>Study Mode</label>
+                            <div class="inline-options">
+                                <label><input type="radio" name="study-mode" required> Day</label>
+                                <label><input type="radio" name="study-mode"> Evening</label>
+                                <label><input type="radio" name="study-mode"> Weekend</label>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="address">Address</label>
+                            <textarea id="address" placeholder="Enter home address"></textarea>
+                        </div>
+
+                        <label class="check-row">
+                            <input type="checkbox" required>
+                            I confirm that the information provided is correct.
+                        </label>
+
+                        <button type="submit" class="submit-btn">Submit Registration</button>
+
+                        <div class="divider">Bugema University</div>
+
+                        <div class="socials">
+                            <span>f</span>
+                            <span>t</span>
+                            <span>G</span>
+                            <span>A</span>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="side-panel">
+                <div class="wave"></div>
+                <div class="side-content">
+                    <a href="site-login.html" class="back-pill">&#8249; Back</a>
+                    <div class="welcome-block">
+                        <h1>Registration Support</h1>
+                        <p>Use this student registration form to submit your official details for semester processing and department records.</p>
+                    </div>
+                    <div class="switch-row">
+                        <a href="site-login.html" class="active-tab">Portal Login</a>
+                        <a href="6registration.html">Registration</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function applyTheme(theme) {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle');
+            const darkMode = theme === 'dark';
+
+            body.classList.toggle('dark-mode', darkMode);
+            button.textContent = darkMode ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function toggleTheme() {
+            const darkMode = !document.body.classList.contains('dark-mode');
+            const theme = darkMode ? 'dark' : 'light';
+            localStorage.setItem('bugema-theme', theme);
+            applyTheme(theme);
+        }
+
+        applyTheme(localStorage.getItem('bugema-theme') || 'light');
+    </script>
+</body>
+</html>

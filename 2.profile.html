@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bugema University - Department of Computing and Informatics</title>
+    <style>
+        :root {
+            --bg-main: linear-gradient(180deg, #eef5ff 0%, #d7e7ff 100%);
+            --hero-main: linear-gradient(135deg, #0b3f83 0%, #185fba 45%, #2b84d8 100%);
+            --hero-soft: rgba(255, 255, 255, 0.14);
+            --surface: rgba(255, 255, 255, 0.94);
+            --surface-soft: rgba(255, 255, 255, 0.82);
+            --text-main: #123b6f;
+            --text-soft: #5c7698;
+            --primary: #0f4c97;
+            --primary-dark: #0b376d;
+            --accent: #ffd54a;
+            --line: rgba(15, 76, 151, 0.14);
+            --shadow: 0 22px 48px rgba(9, 45, 92, 0.14);
+        }
+
+        body.dark-mode {
+            --bg-main: linear-gradient(180deg, #071628 0%, #0f2746 100%);
+            --hero-main: linear-gradient(135deg, #081b33 0%, #103561 45%, #1c4f8f 100%);
+            --hero-soft: rgba(255, 255, 255, 0.08);
+            --surface: rgba(16, 39, 68, 0.94);
+            --surface-soft: rgba(12, 32, 57, 0.9);
+            --text-main: #f4f8ff;
+            --text-soft: #c8dcff;
+            --primary: #8ec1ff;
+            --primary-dark: #dbeafe;
+            --accent: #ffd54a;
+            --line: rgba(142, 193, 255, 0.18);
+            --shadow: 0 24px 54px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            border: 1px solid var(--line);
+            background: var(--primary);
+            color: white;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        .top-nav {
+            width: 100%;
+            margin: 0 0 12px;
+            padding: 14px 18px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            box-shadow: none;
+            text-align: center;
+            margin-left: 40px;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .top-nav a.active,
+        .top-nav a.mini-link {
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        .profile-page {
+            width: min(1240px, calc(100% - 32px));
+            margin: 24px auto 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 28px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: var(--hero-main);
+            border-radius: 38px;
+            padding: 42px 42px 54px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 1240px;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: var(--hero-soft);
+        }
+
+        .hero::before {
+            width: 420px;
+            height: 420px;
+            top: -180px;
+            right: -120px;
+        }
+
+        .hero::after {
+            width: 260px;
+            height: 260px;
+            bottom: -120px;
+            left: -40px;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-copy {
+            color: white;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2.5rem, 6vw, 4.6rem);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-role {
+            margin: 0 0 18px;
+            max-width: 520px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .hero-actions a,
+        .availability {
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .primary-action {
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        .availability {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 420px;
+            display: grid;
+            place-items: center;
+        }
+
+        .photo-ring {
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .photo-ring::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .student-photo {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-badge {
+            position: absolute;
+            top: 12px;
+            left: 18px;
+            width: 84px;
+            height: 84px;
+            background: white;
+            border-radius: 50%;
+            padding: 8px;
+            box-shadow: 0 14px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .student-badge {
+            position: absolute;
+            bottom: 42px;
+            left: 8px;
+            background: white;
+            color: var(--primary-dark);
+            border-radius: 22px;
+            padding: 18px 20px;
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.16);
+            min-width: 170px;
+        }
+
+        .student-badge strong {
+            display: block;
+            font-size: 2rem;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            border: 5px solid var(--accent);
+        }
+
+        .shape-one {
+            width: 56px;
+            height: 56px;
+            top: 34px;
+            right: 84px;
+        }
+
+        .shape-two {
+            width: 24px;
+            height: 24px;
+            border-width: 3px;
+            top: 90px;
+            left: 42px;
+            border-color: white;
+        }
+
+        .content-grid {
+            margin-top: 0;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .about-card,
+        .stats-card,
+        .skills-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-card h2,
+        .stats-card h2,
+        .skills-card h2 {
+            margin: 0 0 12px;
+            font-size: 2rem;
+        }
+
+        .about-card p,
+        .skills-card p,
+        .stats-card p {
+            color: var(--text-soft);
+            line-height: 1.8;
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+            margin: 18px 0 24px;
+            flex-wrap: wrap;
+        }
+
+        .socials a {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-weight: 700;
+            color: white;
+            background: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .info-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(15, 76, 151, 0.06);
+            border: 1px solid var(--line);
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .signature {
+            margin-top: 18px;
+            font-size: 2rem;
+            color: var(--primary);
+            font-family: "Brush Script MT", cursive;
+        }
+
+        .stats-card {
+            display: grid;
+            gap: 16px;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .skill-box {
+            padding: 24px 16px;
+            text-align: center;
+            border-radius: 22px;
+            background: var(--surface-soft);
+            border: 2px solid rgba(15, 76, 151, 0.22);
+        }
+
+        .skill-box strong {
+            display: block;
+            font-size: 2rem;
+            color: var(--primary-dark);
+        }
+
+        .skill-box span {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+
+        .student-id {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-weight: 700;
+        }
+
+        @media (max-width: 980px) {
+            .hero-grid,
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-visual {
+                min-height: auto;
+                padding-top: 12px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .student-badge {
+                left: 20px;
+            }
+
+            .top-nav {
+                margin-left: 0;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding: 30px 24px;
+            }
+
+            .content-grid {
+                gap: 20px;
+            }
+        }
+
+@media (max-width: 720px) {
+    .profile-page {
+        width: calc(100% - 20px);
+        margin: 16px auto 30px;
+        gap: 20px;
+    }
+
+    .hero,
+    .about-card,
+    .stats-card,
+    .skills-card {
+        padding: 20px;
+    }
+
+    .top-nav {
+        padding: 12px 16px;
+        gap: 8px;
+    }
+
+    .top-nav a {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+
+    .hero-tag {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+    }
+
+    .hero-role {
+        font-size: 0.95rem;
+    }
+
+    .student-id {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+
+    .photo-ring {
+        width: 240px;
+        height: 240px;
+    }
+
+    .student-photo {
+        width: 200px;
+        height: 200px;
+    }
+
+    .student-badge {
+        left: 16px;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+            .skill-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .info-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .info-label {
+                font-size: 0.85rem;
+            }
+
+            .theme-toggle {
+                top: 12px;
+                right: 12px;
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+
+            .primary-action {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+
+            .availability {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-page {
+                width: calc(100% - 16px);
+                margin: 12px auto 24px;
+            }
+
+            .hero,
+            .about-card,
+            .stats-card,
+            .skills-card {
+                padding: 16px;
+            }
+
+            .top-nav {
+                padding: 10px 12px;
+                gap: 6px;
+            }
+
+            .top-nav a {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+
+            .photo-ring {
+                width: 200px;
+                height: 200px;
+            }
+
+            .student-photo {
+                width: 165px;
+                height: 165px;
+            }
+
+            .student-badge {
+                left: 12px;
+                padding: 10px 14px;
+                font-size: 0.8rem;
+            }
+
+            .socials a {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+
+            .signature {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+
+    <main class="profile-page">
+        <section class="hero">
+            <nav class="top-nav">
+                <a href="1.index.html">Simple Webpage</a>
+                <a href="2.profile.html" class="active">Profile</a>
+                <a href="3.favorites.html">List Page</a>
+                <a href="4.timetable.html">Timetable</a>
+                <a href="5.links.html">Links Page</a>
+                <a href="6registration.html">Registration</a>
+                <a href="site-home.html" class="mini-link">Department Website</a>
+            </nav>
+
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <span class="hero-tag">Department of Computing and Informatics</span>
+                    <h1>Beatrice Kirenga</h1>
+                    <p class="hero-role">BIT student, aspiring software developer, and data analytics enthusiast at Bugema University with a passion for building practical digital solutions.</p>
+                    <div class="student-id">24/BIT/BU/R/0025</div>
+                    <div class="hero-actions">
+                        <a href="#about" class="primary-action">View Profile</a>
+                        <span class="availability">Available for Collaboration</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="logo-badge">
+                        <img src="image.png" alt="Bugema University logo">
+                    </div>
+                    <div class="floating-shape shape-one"></div>
+                    <div class="floating-shape shape-two"></div>
+                    <div class="photo-ring">
+                        <img src="IMG_1161.PNG" alt="Beatrice Kirenga profile picture" class="student-photo">
+                    </div>
+                    <div class="student-badge">
+                        <strong>2nd</strong>
+                        Year BIT Student
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid" id="about">
+            <article class="about-card">
+                <h2>About Me</h2>
+                <p>I enjoy creating meaningful technology projects that solve real-world problems. My interests include software development, data analysis, and learning digital tools that improve communities and organizations.</p>
+
+                <div class="socials">
+                    <a href="#">f</a>
+                    <a href="#">ig</a>
+                    <a href="#">in</a>
+                    <a href="#">gh</a>
+                </div>
+
+                <div class="info-list">
+                    <div class="info-row">
+                        <div class="info-label">Age</div>
+                        <div>20</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Residence</div>
+                        <div>Uganda</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Address</div>
+                        <div>Bugema, Luweero</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">E-mail</div>
+                        <div>beatrice@example.com</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Phone</div>
+                        <div>+256 700 000000</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Freelance</div>
+                        <div>Available</div>
+                    </div>
+                </div>
+
+                <div class="signature">Beatrice</div>
+            </article>
+
+            <div class="stats-card">
+                <article class="skills-card">
+                    <h2>Profile Summary</h2>
+                    <p>Beatrice is a dedicated student at Bugema University who actively grows her skills through coding practice, problem solving, digital research, and collaborative learning.</p>
+                </article>
+
+                <article class="skills-card">
+                    <h2>Strength Areas</h2>
+                    <div class="skill-grid">
+                        <div class="skill-box">
+                            <strong>50%</strong>
+                            <span>Graphic Design</span>
+                        </div>
+                        <div class="skill-box">
+                            <strong>75%</strong>
+                            <span>Development</span>
+                        </div>
+                        <div class="skill-box">
+                            <strong>38%</strong>
+                            <span>Marketing Ideas</span>
+                        </div>
+                        <div class="skill-box">
+                            <strong>63%</strong>
+                            <span>Web Management</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="skills-card">
+                    <h2>Hobbies</h2>
+                    <p>Software development and programming, data analysis and visualization, reading technology articles, playing chess, and digital photography.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function applyTheme(theme) {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle');
+            const darkMode = theme === 'dark';
+
+            body.classList.toggle('dark-mode', darkMode);
+            button.textContent = darkMode ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function toggleTheme() {
+            const darkMode = !document.body.classList.contains('dark-mode');
+            const theme = darkMode ? 'dark' : 'light';
+            localStorage.setItem('bugema-theme', theme);
+            applyTheme(theme);
+        }
+
+        applyTheme(localStorage.getItem('bugema-theme') || 'light');
+    </script>
+</body>
+</html>

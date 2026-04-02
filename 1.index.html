@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bugema University Department of Computing and Informatics - Excellence in IT Education">
+    <meta name="keywords" content="Bugema University, Computing, Informatics, IT Education, Uganda">
+    <meta name="author" content="Bugema University">
+    <title>Bugema University - Department of Computing and Informatics</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="image.png" as="image">
+    <link rel="preload" href="image copy 2.png" as="image">
+    <link rel="preload" href="group_2_image.png.jpeg" as="image">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="image.png">
+    
+    <style>
+        :root {
+            --bg-main: linear-gradient(180deg, #eef5ff 0%, #d7e7ff 100%);
+            --hero-main: linear-gradient(135deg, #0b3f83 0%, #185fba 45%, #2b84d8 100%);
+            --hero-soft: rgba(255, 255, 255, 0.14);
+            --surface: rgba(255, 255, 255, 0.94);
+            --surface-soft: rgba(255, 255, 255, 0.82);
+            --text-main: #123b6f;
+            --text-soft: #5c7698;
+            --primary: #0f4c97;
+            --primary-dark: #0b376d;
+            --accent: #ffd54a;
+            --line: rgba(15, 76, 151, 0.14);
+            --shadow: 0 22px 48px rgba(9, 45, 92, 0.14);
+        }
+
+        body.dark-mode {
+            --bg-main: linear-gradient(180deg, #071628 0%, #0f2746 100%);
+            --hero-main: linear-gradient(135deg, #081b33 0%, #103561 45%, #1c4f8f 100%);
+            --hero-soft: rgba(255, 255, 255, 0.08);
+            --surface: rgba(16, 39, 68, 0.94);
+            --surface-soft: rgba(12, 32, 57, 0.9);
+            --text-main: #f4f8ff;
+            --text-soft: #c8dcff;
+            --primary: #8ec1ff;
+            --primary-dark: #dbeafe;
+            --accent: #ffd54a;
+            --line: rgba(142, 193, 255, 0.18);
+            --shadow: 0 24px 54px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Performance optimizations */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Optimize images for performance */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 1000;
+            border: 1px solid var(--line);
+            background: var(--accent);
+            color: white;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.25);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            border: 1px solid var(--line);
+            background: var(--accent);
+            color: white;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 20;
+        }
+
+        .page {
+            width: min(1200px, calc(100% - 20px));
+            margin: 20px auto 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-shell {
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(30, 64, 175, 0.12);
+            width: 100%;
+            max-width: 1200px;
+            backdrop-filter: blur(20px);
+            margin-bottom: 20px;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px 24px 20px;
+            background: var(--hero-main);
+            color: white;
+            width: 100%;
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .site-nav::before,
+        .site-nav::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: var(--hero-soft);
+        }
+
+        .site-nav::before {
+            width: 320px;
+            height: 320px;
+            top: -120px;
+            right: -80px;
+        }
+
+        .site-nav::after {
+            width: 180px;
+            height: 180px;
+            bottom: -80px;
+            left: -30px;
+        }
+
+        .site-nav-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            flex: 1;
+        }
+
+        .brand {
+            grid-area: brand;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            font-weight: 700;
+            font-size: 1.6em;
+            align-self: flex-start;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 300px;
+        }
+
+        .motto {
+            font-size: 0.7em;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .brand img {
+            width: clamp(160px, 20vw, 200px);
+            height: clamp(160px, 20vw, 200px);
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 6px;
+        }
+
+        .site-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            min-width: 0;
+            margin-top: -30px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .site-links a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .site-links a.active,
+        .site-links a.mini-link {
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        .site-links a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+        }
+
+        .cta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .department-text {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .contact-pill {
+            color: #ffd7af;
+            font-size: 1.3rem;
+            font-weight: 700;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .cta-button {
+            text-decoration: none;
+            background: white;
+            color: var(--primary-dark);
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid white;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.25);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 640px;
+            padding: 50px 44px 120px;
+            background:
+                linear-gradient(90deg, rgba(26, 95, 143, 0.2) 0%, rgba(26, 95, 143, 0.15) 45%, rgba(26, 95, 143, 0.1) 100%),
+                url("group_2_image.png.jpeg") center center / cover no-repeat;
+            color: white;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 120px;
+            background: var(--bg-main);
+            clip-path: polygon(0 38%, 72% 100%, 100% 54%, 100% 100%, 0 100%);
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .hero-copy {
+            max-width: 600px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(3rem, 6.5vw, 5.2rem);
+            line-height: 0.94;
+            letter-spacing: -0.04em;
+            min-height: 2.1em;
+            color: white;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .typewriter {
+            display: inline-block;
+            border-right: 3px solid var(--accent);
+            padding-right: 6px;
+            animation: blinkCursor 0.9s steps(1) infinite;
+        }
+
+        .hero-copy p {
+            margin: 0 0 22px;
+            max-width: 520px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 1.02rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-btn {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 0 15px rgba(243, 154, 61, 0.3);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(243, 154, 61, 0.4);
+        }
+
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 420px;
+        }
+
+        .visual-circle {
+            position: absolute;
+            top: -40px;
+            left: 40px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 10px solid rgba(243, 154, 61, 0.95);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
+        }
+
+        .visual-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-card {
+            position: absolute;
+            right: 0;
+            top: 70px;
+            width: min(250px, 100%);
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--text-main);
+            border-radius: 26px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .hero-card h2 {
+            margin: 0 0 10px;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+        }
+
+        .hero-card p {
+            margin: 0;
+            color: var(--text-soft);
+            line-height: 1.75;
+        }
+
+        .hero-metric {
+            position: absolute;
+            bottom: 52px;
+            left: 120px;
+            background: white;
+            color: var(--primary-dark);
+            padding: 18px 20px;
+            border-radius: 22px;
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+            min-width: 170px;
+        }
+
+        .hero-metric strong {
+            display: block;
+            font-size: 2rem;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .curr {
+            position: absolute;
+            bottom: 52px;
+            left: 20px;
+            background: white;
+            color: var(--primary-dark);
+            padding: 18px 20px;
+            border-radius: 22px;
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+            min-width: 170px;
+            text-align: center;
+        }
+
+        .curr strong {
+            display: block;
+            font-size: 2rem;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .brand-text span:first-child {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .features {
+            margin-top: -44px;
+            position: relative;
+            z-index: 3;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            padding: 0 24px 24px;
+            width: 100%;
+            max-width: 1180px;
+        }
+
+        .feature-card {
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 24px 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(16px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px rgba(30, 64, 175, 0.12);
+        }
+
+        .feature-card h2 {
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--text-soft);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { border-color: var(--accent); }
+            50%, 100% { border-color: transparent; }
+        }
+
+        /* Enhanced Mobile Responsiveness */
+        @media (max-width: 1180px) {
+            .site-nav,
+            .hero-grid,
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .site-nav {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .brand,
+            .site-links,
+            .cta-bar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .site-links {
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 16px;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-copy {
+                text-align: center;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page {
+                width: calc(100% - 14px);
+                margin: 10px auto 30px;
+            }
+
+            .hero-shell {
+                border-radius: 16px;
+                margin-bottom: 16px;
+            }
+
+            .site-nav {
+                padding: 16px 18px;
+            }
+
+            .brand {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .brand-text {
+                text-align: center;
+            }
+
+            .brand-text span:first-child {
+                font-size: 1.4rem;
+            }
+
+            .site-links {
+                gap: 6px;
+            }
+
+            .site-links a {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 30px 20px 80px;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            .hero-tag {
+                font-size: 0.8rem;
+                padding: 8px 12px;
+            }
+
+            .visual-circle {
+                width: 120px;
+                height: 120px;
+                top: -20px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .hero-card,
+            .curr {
+                position: static;
+                margin: 10px auto;
+                max-width: 200px;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 0 16px 20px;
+                margin-top: -30px;
+            }
+
+            .feature-card {
+                padding: 16px;
+            }
+
+            .theme-toggle {
+                top: 12px;
+                right: 12px;
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page {
+                width: calc(100% - 10px);
+                margin: 8px auto 20px;
+            }
+
+            .hero-shell {
+                border-radius: 12px;
+                margin-bottom: 12px;
+            }
+
+            .site-nav {
+                padding: 12px 16px;
+            }
+
+            .brand-text span:first-child {
+                font-size: 1.2rem;
+            }
+
+            .hero {
+                padding: 25px 16px 60px;
+            }
+
+            h1 {
+                font-size: clamp(1.5rem, 10vw, 2.5rem);
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 0 12px 16px;
+            }
+
+            .feature-card {
+                padding: 14px;
+            }
+
+            .theme-toggle {
+                top: 8px;
+                right: 8px;
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+
+    <main class="page">
+        <div class="hero-shell">
+            <nav class="site-nav">
+                <div class="site-nav-content">
+                    <div class="brand">
+                        <img src="image.png" alt="Bugema University logo">
+                        <div class="brand-text">
+                            <span>Bugema University</span>
+                            <span class="motto">Excellent In Service</span>
+                        </div>
+                    </div>
+                    <div class="site-links">
+                        <a href="1.index.html" class="active">Home</a>
+                        <a href="2.profile.html">Profile</a>
+                        <a href="3.favorites.html">List Page</a>
+                        <a href="4.timetable.html">Timetable</a>
+                        <a href="5.links.html">Links Page</a>
+                        <a href="6registration.html">Registration</a>
+                    </div>
+                </div>
+                <div class="cta-bar">
+                    <a href="site-home.html" class="cta-button">Open Department Website</a>
+                </div>
+            </nav>
+        </div>
+
+        <div class="hero-shell">
+            <section class="hero">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <span class="hero-tag">Department of Computing and Informatics</span>
+                        <h1>Excellent In Service</h1>
+                        <p>Bugema University offers quality education with a focus on developing skilled professionals ready to make a positive impact in their communities and beyond.</p>
+                        <div class="hero-actions">
+                            <a href="#features" class="primary-btn">Explore Programs</a>
+                            <a href="site-home.html" class="secondary-btn">Department Site</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="visual-circle">
+                            <img src="image copy 2.png" alt="Bugema University building">
+                        </div>
+                        <div class="hero-card">
+                            <strong>500+</strong>
+                            Students Enrolled
+                        </div>
+                        <div class="curr">
+                            <strong>6</strong>
+                            Programs Offered
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="features">
+            <article class="feature-card">
+                <h2>Experienced Faculty</h2>
+                <p>Learn from lecturers who guide students with academic and practical knowledge.</p>
+            </article>
+            <article class="feature-card">
+                <h2>Modern Labs</h2>
+                <p>Access up-to-date computing spaces that support practical skill development.</p>
+            </article>
+            <article class="feature-card">
+                <h2>Career Growth</h2>
+                <p>Develop the confidence and digital skills needed for technology careers.</p>
+            </article>
+            <article class="feature-card">
+                <h2>Innovation Culture</h2>
+                <p>Work on meaningful solutions that use technology to serve communities well.</p>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        function startTypewriter() {
+            const target = document.querySelector('.typewriter');
+            if (!target) return;
+
+            const phrases = (target.dataset.texts || target.dataset.text || '')
+                .split('|')
+                .map((item) => item.trim())
+                .filter(Boolean);
+
+            if (!phrases.length) return;
+
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let deleting = false;
+            target.textContent = '';
+
+            function typeNext() {
+                const current = phrases[phraseIndex];
+
+                if (!deleting) {
+                    target.textContent = current.slice(0, charIndex);
+                    charIndex += 1;
+
+                    if (charIndex <= current.length) {
+                        setTimeout(typeNext, 55);
+                    } else {
+                        deleting = true;
+                        setTimeout(typeNext, 1500);
+                    }
+                    return;
+                }
+
+                target.textContent = current.slice(0, charIndex);
+                charIndex -= 1;
+
+                if (charIndex >= 0) {
+                    setTimeout(typeNext, 32);
+                } else {
+                    deleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    charIndex = 0;
+                    setTimeout(typeNext, 220);
+                }
+            }
+
+            typeNext();
+        }
+
+        function applyTheme(theme) {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle');
+            const darkMode = theme === 'dark';
+
+            body.classList.toggle('dark-mode', darkMode);
+            button.textContent = darkMode ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function toggleTheme() {
+            const darkMode = !document.body.classList.contains('dark-mode');
+            const theme = darkMode ? 'dark' : 'light';
+            localStorage.setItem('bugema-theme', theme);
+            applyTheme(theme);
+        }
+
+        applyTheme(localStorage.getItem('bugema-theme') || 'light');
+        startTypewriter();
+    </script>
+</body>
+</html>

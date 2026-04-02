@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bugema University - Department of Computing and Informatics</title>
+    <style>
+        :root {
+            --bg-main: #eaf4ff;
+            --paper: #ffffff;
+            --blue-one: #dbeeff;
+            --blue-two: #bfdfff;
+            --blue-three: #a7d1f5;
+            --slate: #5f8fb8;
+            --ink: #153b63;
+            --line: rgba(21, 59, 99, 0.08);
+            --shadow: 0 20px 44px rgba(21, 59, 99, 0.12);
+        }
+
+        body.dark-mode {
+            --bg-main: #18222c;
+            --paper: #21303c;
+            --blue-one: #2a4360;
+            --blue-two: #365775;
+            --blue-three: #49718e;
+            --slate: #6d9fc9;
+            --ink: #f3f8ff;
+            --line: rgba(243, 248, 255, 0.08);
+            --shadow: 0 24px 50px rgba(0, 0, 0, 0.34);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            color: var(--ink);
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)),
+                var(--bg-main);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            border: 1px solid var(--line);
+            background: var(--slate);
+            color: white;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        .top-nav {
+            width: 100%;
+            margin: 0 0 12px;
+            padding: 14px 18px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            box-shadow: none;
+            text-align: center;
+            margin-left: 40px;
+        }
+
+        body.dark-mode .top-nav {
+            background: rgba(33, 48, 60, 0.9);
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: var(--ink);
+            border: 1px solid var(--line);
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .top-nav a.active,
+        .top-nav a.mini-link {
+            background: var(--slate);
+            color: white;
+        }
+
+        .planner {
+            width: min(1100px, calc(100% - 32px));
+            margin: 24px auto 40px;
+            padding: 26px 24px 36px;
+            background: rgba(255, 253, 247, 0.82);
+            border-radius: 36px;
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .planner {
+            background: rgba(33, 48, 60, 0.88);
+        }
+
+        .logo {
+            width: 92px;
+            height: 92px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0;
+            font-size: clamp(2.7rem, 7vw, 4.6rem);
+            letter-spacing: -0.04em;
+            font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+        }
+
+        .squiggle {
+            width: 220px;
+            height: 20px;
+            margin: 8px auto 28px;
+            border-bottom: 8px wavy var(--slate);
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 22px;
+            align-items: start;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .sticky,
+        .remember-card {
+            position: relative;
+            border-radius: 26px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .sticky {
+            padding: 28px 24px 24px;
+        }
+
+        .sticky h2,
+        .remember-card h2 {
+            margin: 0 0 18px;
+            font-size: 2rem;
+            font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+        }
+
+        .todo-note {
+            min-height: 720px;
+            background: var(--blue-one);
+        }
+
+        .notes-card {
+            min-height: 320px;
+            background: var(--blue-two);
+        }
+
+        .focus-card {
+            min-height: 270px;
+            background: var(--blue-three);
+        }
+
+        .remember-card {
+            min-height: 110px;
+            background: var(--slate);
+            padding: 18px 24px;
+            color: white;
+        }
+
+        .tape {
+            position: absolute;
+            width: 90px;
+            height: 22px;
+            background: rgba(132, 177, 220, 0.82);
+            transform: rotate(-38deg);
+        }
+
+        .tape.top {
+            top: 12px;
+            right: 18px;
+        }
+
+        .tape.bottom {
+            bottom: 18px;
+            left: -8px;
+        }
+
+        .mini-tape {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            width: 88px;
+            height: 16px;
+            background: rgba(233, 244, 255, 0.72);
+            transform: rotate(5deg);
+        }
+
+        .heart {
+            position: absolute;
+            color: #eef7ff;
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .heart.one {
+            right: 12px;
+            top: 10px;
+        }
+
+        .heart.two {
+            left: 16px;
+            bottom: 18px;
+        }
+
+        .todo-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .todo-list li {
+            display: grid;
+            grid-template-columns: 22px 1fr;
+            gap: 12px;
+            align-items: center;
+            margin: 14px 0;
+            color: var(--ink);
+        }
+
+        .todo-list li::before {
+            content: "";
+            width: 14px;
+            height: 14px;
+            border: 3px solid rgba(255, 255, 255, 0.88);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .line {
+            border-bottom: 4px solid rgba(255, 255, 255, 0.78);
+            padding-bottom: 8px;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        .side-column {
+            display: grid;
+            gap: 18px;
+        }
+
+        .plain-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .plain-list li {
+            padding: 10px 0;
+            border-bottom: 4px solid rgba(255, 255, 255, 0.72);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .remember-card h2 {
+            margin-bottom: 0;
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .board {
+                grid-template-columns: 1fr;
+            }
+
+            .todo-note {
+                min-height: auto;
+            }
+
+            .top-nav {
+                margin-left: 0;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .planner {
+                width: calc(100% - 20px);
+                margin: 16px auto 30px;
+                padding: 20px 18px 28px;
+            }
+
+            .top-nav {
+                padding: 12px 16px;
+                gap: 8px;
+            }
+
+            .top-nav a {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+
+            .logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            h1 {
+                font-size: clamp(1.8rem, 7vw, 2.5rem);
+            }
+
+            .board {
+                gap: 20px;
+            }
+
+            .sticky {
+                padding: 20px;
+                min-height: 180px;
+            }
+
+            .sticky h2 {
+                font-size: 1.2rem;
+            }
+
+            .todo-list li {
+                margin: 12px 0;
+                font-size: 0.95rem;
+            }
+
+            .plain-list li {
+                padding: 8px 0;
+                font-size: 0.9rem;
+            }
+
+            .tape {
+                width: 70px;
+                height: 18px;
+            }
+
+            .mini-tape {
+                width: 70px;
+                height: 14px;
+            }
+
+            .heart {
+                font-size: 1.5rem;
+            }
+
+            .theme-toggle {
+                top: 12px;
+                right: 12px;
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .planner {
+                width: calc(100% - 16px);
+                margin: 12px auto 24px;
+                padding: 16px 14px 24px;
+            }
+
+            .top-nav {
+                padding: 10px 12px;
+                gap: 6px;
+            }
+
+            .top-nav a {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            h1 {
+                font-size: clamp(1.5rem, 8vw, 2rem);
+            }
+
+            .sticky {
+                padding: 16px;
+                min-height: 160px;
+            }
+
+            .sticky h2 {
+                font-size: 1.1rem;
+            }
+
+            .todo-list li {
+                margin: 10px 0;
+                font-size: 0.85rem;
+            }
+
+            .plain-list li {
+                padding: 6px 0;
+                font-size: 0.85rem;
+            }
+
+            .tape {
+                width: 60px;
+                height: 16px;
+            }
+
+            .mini-tape {
+                width: 60px;
+                height: 12px;
+            }
+
+            .heart {
+                font-size: 1.2rem;
+            }
+
+            .remember-card {
+                padding: 16px;
+            }
+
+            .remember-card h2 {
+                font-size: 1rem;
+            }
+
+            .remember-card p {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+
+    <main class="planner">
+        <nav class="top-nav">
+            <a href="1.index.html">Simple Webpage</a>
+            <a href="2.profile.html">Profile</a>
+            <a href="3.favorites.html" class="active">List Page</a>
+            <a href="4.timetable.html">Timetable</a>
+            <a href="5.links.html">Links Page</a>
+            <a href="6registration.html">Registration</a>
+            <a href="site-home.html" class="mini-link">Department Website</a>
+        </nav>
+
+        <img src="image.png" alt="Bugema University logo" class="logo">
+        <h1>Favorite List</h1>
+        <div class="squiggle"></div>
+
+        <section class="board">
+            <article class="sticky todo-note">
+                <span class="tape top"></span>
+                <span class="tape bottom"></span>
+                <h2>Top Movies</h2>
+                <ol class="todo-list">
+                    <li><span class="line">The Matrix</span></li>
+                    <li><span class="line">Inception</span></li>
+                    <li><span class="line">Interstellar</span></li>
+                    <li><span class="line">The Dark Knight</span></li>
+                    <li><span class="line">Avengers: Endgame</span></li>
+                </ol>
+            </article>
+
+            <div class="side-column">
+                <article class="sticky notes-card">
+                    <span class="mini-tape"></span>
+                    <span class="heart one">♥</span>
+                    <h2>Foods</h2>
+                    <ul class="plain-list">
+                        <li>Pizza</li>
+                        <li>Sushi</li>
+                        <li>Burgers</li>
+                        <li>Pasta</li>
+                        <li>Ice Cream</li>
+                    </ul>
+                </article>
+
+                <article class="sticky focus-card">
+                    <span class="heart two">♥</span>
+                    <h2>Games</h2>
+                    <ul class="plain-list">
+                        <li>Chess</li>
+                        <li>Soccer</li>
+                        <li>Basketball</li>
+                        <li>Tennis</li>
+                        <li>Video Games</li>
+                    </ul>
+                </article>
+
+                <article class="remember-card">
+                    <h2>Remember</h2>
+                    <p>Ordered list plus two unordered lists included.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function applyTheme(theme) {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle');
+            const darkMode = theme === 'dark';
+
+            body.classList.toggle('dark-mode', darkMode);
+            button.textContent = darkMode ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function toggleTheme() {
+            const darkMode = !document.body.classList.contains('dark-mode');
+            const theme = darkMode ? 'dark' : 'light';
+            localStorage.setItem('bugema-theme', theme);
+            applyTheme(theme);
+        }
+
+        applyTheme(localStorage.getItem('bugema-theme') || 'light');
+    </script>
+</body>
+</html>
